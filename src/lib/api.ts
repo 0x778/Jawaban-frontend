@@ -1,5 +1,7 @@
 import type { FileAnalysisResponse, RewriteResponse } from "@/types";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/jawaban";
+
 const errorMessages: Record<string, string> = {
   unsupported_file_type: "الملفات المدعومة: PDF وDOCX وTXT وMD.",
   file_too_large: "الحد الأقصى لحجم الملف 5 ميجابايت.",
@@ -29,11 +31,11 @@ async function parseResponse<T>(response: Response): Promise<T> {
 export async function analyzeFile(file: File): Promise<FileAnalysisResponse> {
   const form = new FormData();
   form.append("file", file);
-  return parseResponse<FileAnalysisResponse>(await fetch("/api/analyze-file", { method: "POST", body: form }));
+  return parseResponse<FileAnalysisResponse>(await fetch(`${basePath}/api/analyze-file`, { method: "POST", body: form }));
 }
 
 export async function rewriteQuestion(problem: string, intendedMeaning: string): Promise<RewriteResponse> {
-  return parseResponse<RewriteResponse>(await fetch("/api/rewrite", {
+  return parseResponse<RewriteResponse>(await fetch(`${basePath}/api/rewrite`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ problem, intended_meaning: intendedMeaning }),
