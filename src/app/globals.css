@@ -19,3 +19,103 @@ body {
   text-align: right;
   overflow-x: hidden;
 }
+
+/* Custom Jawaban Theme for Driver.js Tour Guide */
+.driver-popover.jawaban-tour-popover {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: var(--font-cairo), sans-serif !important;
+  border-radius: 20px !important;
+  border: 1.5px solid #00B8BE !important;
+  background: #ffffff !important;
+  box-shadow: 0 20px 45px -12px rgba(7, 52, 81, 0.3), 0 0 0 1px rgba(0, 184, 190, 0.2) !important;
+  padding: 22px !important;
+  min-width: 300px !important;
+  max-width: 420px !important;
+  z-index: 1000000000 !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-title {
+  color: #073451 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 8px !important;
+  padding-left: 24px !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-description {
+  color: #034B65 !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-close-btn {
+  left: 12px !important;
+  right: auto !important;
+  top: 12px !important;
+  color: #94a3b8 !important;
+  font-size: 22px !important;
+  cursor: pointer !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-close-btn:hover {
+  color: #073451 !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-footer {
+  margin-top: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-progress-text {
+  color: #007D88 !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-navigation-btns {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-prev-btn {
+  all: unset !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  background: #f8fafc !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-prev-btn:hover {
+  background: #f1f5f9 !important;
+  color: #073451 !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-next-btn {
+  all: unset !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  padding: 6px 18px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #00B8BE 0%, #034B65 100%) !important;
+  box-shadow: 0 4px 12px rgba(0, 184, 190, 0.3) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover.jawaban-tour-popover .driver-popover-next-btn:hover {
+  filter: brightness(1.1) !important;
+  transform: translateY(-1px) !important;
+}

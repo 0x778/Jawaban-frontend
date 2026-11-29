@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import { HelpCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { TopWaves } from "@/components/TopWaves";
 import { BottomWaves } from "@/components/BottomWaves";
 import { Illustration } from "@/components/Illustration";
 import { UploadCard } from "@/components/UploadCard";
 import { ResultsView } from "@/components/ResultsView";
+import { startJawabanTour } from "@/components/TourGuide";
 import { AnalysisResult } from "@/types";
 import { analyzeFile, rewriteQuestion } from "@/lib/api";
 
@@ -127,7 +129,18 @@ export default function Home() {
 
       {/* Header Bar (Compact vertical padding) */}
       <header className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-4 sm:pt-6 pb-1 sm:pb-2 flex items-center justify-between">
-        <Logo variant="hero" />
+        <div id="tour-logo">
+          <Logo variant="hero" />
+        </div>
+        <button
+          id="tour-guide-btn"
+          type="button"
+          onClick={startJawabanTour}
+          className="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white backdrop-blur-md text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+        >
+          <HelpCircle className="w-4 h-4 text-[#00E5FF]" />
+          <span>دليل الاستخدام والحدود</span>
+        </button>
       </header>
 
       {/* Main Content Area: Vertically balanced for 600px - 768px viewports */}

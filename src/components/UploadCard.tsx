@@ -14,6 +14,7 @@ import {
   Eye,
   Download,
 } from "lucide-react";
+import { startJawabanTour } from "@/components/TourGuide";
 
 interface UploadCardProps {
   onAnalyze?: (file: File) => Promise<void>;
@@ -276,6 +277,7 @@ export function UploadCard({ onAnalyze, isAnalyzing = false, analysisError }: Up
 
       {/* Dashed Dropzone Area (Proportional height for 600-768px viewports) */}
       <div
+        id="tour-upload-dropzone"
         onClick={handleTriggerBrowse}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -408,31 +410,33 @@ export function UploadCard({ onAnalyze, isAnalyzing = false, analysisError }: Up
             {analysisError}
           </p>
         )}
-        <button
-          type="button"
-          onClick={handleAnalyzeClick}
-          disabled={!selectedFile || isAnalyzing}
-          className={`w-full h-[52px] sm:h-[58px] lg:h-[62px] px-6 rounded-full font-bold text-base sm:text-lg lg:text-xl text-white flex items-center justify-center gap-2.5 shadow-md transition-all ${
-            !selectedFile || isAnalyzing
-              ? "opacity-60 cursor-not-allowed bg-gradient-to-r from-[#00B8BE] via-[#02979E] to-[#034B65]"
-              : "bg-gradient-to-r from-[#00B8BE] via-[#02979E] to-[#034B65] hover:shadow-lg hover:shadow-cyan-500/25 active:scale-[0.99] cursor-pointer"
-          }`}
-        >
-          {isAnalyzing ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>جاري التحليل...</span>
-            </>
-          ) : (
-            <>
-              <span>تحليل الملف</span>
-              <Search className="w-5 h-5 stroke-[2.5]" />
-            </>
-          )}
-        </button>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <div id="tour-analyze-btn">
+          <button
+            type="button"
+            onClick={handleAnalyzeClick}
+            disabled={!selectedFile || isAnalyzing}
+            className={`w-full h-[52px] sm:h-[58px] lg:h-[62px] px-6 rounded-full font-bold text-base sm:text-lg lg:text-xl text-white flex items-center justify-center gap-2.5 shadow-md transition-all ${
+              !selectedFile || isAnalyzing
+                ? "opacity-60 cursor-not-allowed bg-gradient-to-r from-[#00B8BE] via-[#02979E] to-[#034B65]"
+                : "bg-gradient-to-r from-[#00B8BE] via-[#02979E] to-[#034B65] hover:shadow-lg hover:shadow-cyan-500/25 active:scale-[0.99] cursor-pointer"
+            }`}
+          >
+            {isAnalyzing ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>جاري التحليل...</span>
+              </>
+            ) : (
+              <>
+                <span>تحليل الملف</span>
+                <Search className="w-5 h-5 stroke-[2.5]" />
+              </>
+            )}
+          </button>
+        </div>
+        <div id="tour-templates" className="mt-3 grid gap-2 sm:grid-cols-2">
           <a
-            href="/jawaban-question-template.docx"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH || "/jawaban"}/jawaban-question-template.docx`}
             download="نموذج-أسئلة-جوابان.docx"
             className={downloadButtonClass}
           >
@@ -440,7 +444,7 @@ export function UploadCard({ onAnalyze, isAnalyzing = false, analysisError }: Up
             <span>تحميل نموذج الأسئلة</span>
           </a>
           <a
-            href="/jawaban-template-test.docx"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH || "/jawaban"}/jawaban-template-test.docx`}
             download="jawaban-template-test.docx"
             className={downloadButtonClass}
           >
@@ -448,9 +452,16 @@ export function UploadCard({ onAnalyze, isAnalyzing = false, analysisError }: Up
             <span> ملف تجريبي ب بيانات جاهزه للتحميل   </span>
           </a>
         </div>
-        <p className="mt-2 text-center text-xs text-slate-600">
-          ارفع الملف التجريبي كما هو، أو املأ النموذج بأسئلتك وأضف الخيارات ومفتاح الإجابة إن وُجدا.
-        </p>
+        <div id="tour-limits-card" className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-slate-600">
+          <span>ارفع الملف التجريبي كما هو، أو املأ النموذج بأسئلتك وأضف الخيارات ومفتاح الإجابة.</span>
+          <button
+            type="button"
+            onClick={startJawabanTour}
+            className="font-bold text-[#007D88] hover:text-[#073451] underline underline-offset-2 cursor-pointer transition-colors inline-flex items-center gap-1"
+          >
+            <span>💡 دليل وحدود الاستخدام</span>
+          </button>
+        </div>
       </div>
 
       {/* Safe Local Preview Modal */}
